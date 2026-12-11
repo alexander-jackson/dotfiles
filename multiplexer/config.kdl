@@ -1,0 +1,62 @@
+plugins {
+    about location="zellij:about"
+
+    compact-bar location="zellij:bars" {
+        role "compact-bar"
+    }
+
+    configuration location="zellij:configuration"
+    context-menu location="zellij:context-menu"
+
+    filepicker location="zellij:strider" {
+        cwd "/"
+    }
+
+    plugin-manager location="zellij:plugin-manager"
+    prompt location="zellij:prompt"
+    session-manager location="zellij:session-manager"
+
+    status-bar location="zellij:bars" {
+        role "status-bar"
+    }
+
+    strider location="zellij:strider"
+
+    tab-bar location="zellij:bars" {
+        role "tab-bar"
+    }
+
+    welcome-screen location="zellij:session-manager" {
+        welcome_screen true
+    }
+}
+
+load_plugins {
+    zellij:bars {
+        role "link"
+    }
+}
+
+web_client {
+    font "monospace"
+}
+
+keybinds {
+    shared_except "locked" {
+        bind "Ctrl h" { MoveFocus "Left"; }
+        bind "Ctrl j" { MoveFocus "Down"; }
+        bind "Ctrl k" { MoveFocus "Up"; }
+        bind "Ctrl l" { MoveFocus "Right"; }
+        bind "Ctrl n" { GoToNextTab; }
+        bind "Ctrl p" { GoToPreviousTab; }
+    }
+
+    shared_except "locked" "pane" {
+        bind "Ctrl b" { SwitchToMode "Pane"; }
+    }
+
+    pane {
+        // tmux-style zoom (Ctrl b, z); replaces the default "toggle pane frames"
+        bind "z" { ToggleFocusFullscreen; SwitchToMode "Normal"; }
+    }
+}
